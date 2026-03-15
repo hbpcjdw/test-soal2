@@ -12,17 +12,37 @@
           <ion-title size="large">Blank</ion-title>
         </ion-toolbar>
       </ion-header>
-
-      <div id="container">
-        <strong>Ready to create an app?</strong>
-        <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
-      </div>
+      <ion-header><ion-toolbar><ion-title>Detail Mahasiswa</ion-title></ion-toolbar></ion-header>
+      <ion-content>
+        <div v-if="student">
+          <div v-for="student in students" :key="student.id" style="margin-bottom: 20px; border-bottom: 1px solid #ccc;">
+            <img :src="student.photo" style="width: 100%; height: auto; min-height: 200px; background: #eee;" />
+            <h1>{{ student.name }}</h1>
+            <p>ID Mahasiswa: {{ student.id }}</p>
+          </div>
+        </div>
+      </ion-content>
     </ion-content>
   </ion-page>
 </template>
 
 <script setup lang="ts">
 import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar } from '@ionic/vue';
+// import { useRoute } from 'vue-router';
+import { students } from '../data/dummy';
+import { onMounted } from 'vue';
+
+
+// const route = useRoute();
+const student = students;
+
+onMounted(() => {
+  // REPRODUCE LEAK: Menambahkan listener global tanpa remove
+  console.log('asdasdas', student);
+  // window.addEventListener('resize', () => {
+  //   console.log('Window resized for student:', student?.name);
+  // });
+});
 </script>
 
 <style scoped>
